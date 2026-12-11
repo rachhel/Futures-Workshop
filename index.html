@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feel It Together · Futures of Shared Entertainment · Rachel Chen</title>
+<meta name="description" content="A futures research project, co-design workshop and open workshop-in-a-box on how technology could bring live audiences closer together. Case study by Rachel Chen.">
+<style>
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans.ttf) format("truetype");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans-Italic.ttf) format("truetype");font-weight:100 1000;font-style:italic;font-display:swap}
+@font-face{font-family:"Anon";src:url(fonts/AnonymousPro-Regular.ttf) format("truetype");font-weight:400}
+@font-face{font-family:"Anon";src:url(fonts/AnonymousPro-Bold.ttf) format("truetype");font-weight:700}
+
+:root{
+  --bg:#08070f; --bg2:#0f0d1a; --card:#14121f; --ink:#eef0f7; --muted:#a3a5bb; --dim:#6f7190;
+  --line:rgba(255,255,255,.09); --lav:#e3e6ef;
+  --teal:#45e3cf; --violet:#7d5cff; --magenta:#ff4fb8;
+  --rose:#ff8fb8; --thorn:#7fd8e6; --bud:#e3f27a;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Anon",ui-monospace,Menlo,monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--magenta);color:#fff}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+.eyebrow{font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;gap:14px;align-items:center}
+.eyebrow::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,var(--teal),transparent)}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,58px);margin:18px 0 22px;max-width:20ch}
+h3{font-size:24px;letter-spacing:-.015em;line-height:1.2}
+.lede{font-size:clamp(19px,1.7vw,22px);color:var(--muted);max-width:62ch}
+.lede strong,p strong{color:var(--ink);font-weight:600}
+section{padding:120px 0;position:relative}
+.grad{background:linear-gradient(100deg,var(--teal) 0%,var(--violet) 48%,var(--magenta) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(8,7,15,.62);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--magenta);box-shadow:0 0 14px var(--magenta)}
+nav ul{display:flex;gap:28px;list-style:none;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;padding:150px 0 90px;display:flex;align-items:center;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+.g1{width:520px;height:520px;background:var(--violet);top:-120px;right:-80px}
+.g2{width:420px;height:420px;background:var(--magenta);bottom:-160px;right:28%;opacity:.28}
+.g3{width:380px;height:380px;background:var(--teal);top:30%;left:-220px;opacity:.22}
+.title-lines{width:100%;max-width:880px;opacity:.9;margin-bottom:46px}
+.hero h1{font-size:clamp(48px,7.4vw,104px);max-width:12ch;margin:22px 0 28px}
+.hero .lede{max-width:56ch}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line)}
+.meta div{padding:22px 24px 0 0}
+.meta dt{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.meta dd{font-size:16px;line-height:1.5}
+
+/* hero image band */
+.band{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.band img{width:100%;height:auto}
+.band figcaption,.cap{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--dim);margin-top:12px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.stat b{display:block;font-size:52px;letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.stat span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+
+/* role */
+.role-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+.role-list{list-style:none;border-top:1px solid var(--line)}
+.role-list li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.role-list li span{font-family:var(--mono);color:var(--magenta);font-size:14px;padding-top:4px}
+.role-list li b{display:block;font-weight:600;margin-bottom:2px}
+.role-list li p{color:var(--muted);font-size:16px}
+
+/* signals & scenarios */
+.signals{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:40px 0 72px}
+.signal{border:1px solid var(--line);border-radius:16px;padding:24px 26px;background:linear-gradient(160deg,rgba(125,92,255,.10),transparent 60%)}
+.signal .mono{font-size:13px;color:var(--violet);text-transform:uppercase;letter-spacing:.12em}
+.signal p{font-size:20px;font-weight:500;margin-top:8px;line-height:1.35}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.sc .img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.sc .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sc:hover .img img{transform:scale(1.05)}
+.sc .tag{position:absolute;left:18px;top:18px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(8,7,15,.7);backdrop-filter:blur(6px)}
+.sc.one .tag{color:var(--teal)} .sc.two .tag{color:var(--magenta)}
+.sc .body{padding:28px 30px 32px;display:flex;flex-direction:column;flex:1}
+.sc h3{margin-bottom:10px}
+.sc .body p{color:var(--muted);font-size:16.5px}
+.sc .story{margin-top:auto;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.035);border-left:2px solid;font-size:15.5px;color:var(--ink);font-style:italic}
+.sc.one .story{border-color:var(--teal)} .sc.two .story{border-color:var(--magenta)}
+
+/* backcast flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+.flow>div{padding:26px 24px 0 0;border-top:2px solid var(--line);position:relative}
+.flow>div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--violet)}
+.flow>div:last-child::before{background:var(--magenta);border-color:var(--magenta);box-shadow:0 0 16px var(--magenta)}
+.flow .mono{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.flow h3{font-size:20px;margin:8px 0 8px}
+.flow p{font-size:15.5px;color:var(--muted)}
+.hmw{margin-top:80px;padding:56px 60px;border-radius:24px;position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.hmw::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 240px at 90% 0%,rgba(255,79,184,.22),transparent),radial-gradient(500px 260px at 0% 100%,rgba(69,227,207,.16),transparent)}
+.hmw>*{position:relative}
+.hmw q{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.025em;line-height:1.15;max-width:24ch;quotes:none;margin-top:14px}
+
+/* intervention */
+.evo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:44px 0 60px}
+.evo div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.evo div.now{border-color:rgba(255,79,184,.5);background:linear-gradient(170deg,rgba(255,79,184,.13),var(--card) 55%)}
+.evo .mono{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.evo .now .mono{color:var(--magenta)}
+.evo h3{font-size:20px;margin:10px 0 8px}
+.evo p{font-size:15.5px;color:var(--muted)}
+.video{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 40px 120px -40px rgba(125,92,255,.55)}
+.video video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.powers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.pw{border:1px solid var(--line);border-radius:16px;padding:22px}
+.pw .mono{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.pw b{display:block;font-size:18px;margin:8px 0 4px}
+.pw p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.boards figure{background:#fff;border-radius:18px;padding:14px;transition:transform .4s}
+.boards figure:hover{transform:translateY(-4px) rotate(-.4deg)}
+.boards img{border-radius:8px}
+.access{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:72px;align-items:start}
+.access ul{list-style:none}
+.access li{padding:14px 0 14px 30px;border-bottom:1px solid var(--line);position:relative;color:var(--muted);font-size:16.5px}
+.access li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--teal),var(--magenta))}
+.access li b{color:var(--ink);font-weight:600}
+
+/* workshop */
+.ros{margin-top:52px;border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--bg2)}
+.ros-bar{display:flex;height:64px;border-radius:12px;overflow:hidden;gap:3px}
+.ros-bar div{display:flex;align-items:flex-end;padding:8px 10px;font-family:var(--mono);font-size:12.5px;line-height:1.2;color:#0b0a12;font-weight:700}
+.ros-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:10px}
+.ros-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px;margin-top:28px}
+.ros-legend div{font-size:15px;color:var(--muted);line-height:1.45}
+.ros-legend b{color:var(--ink);display:block;font-weight:600;font-size:15.5px}
+.ros-legend .mono{color:var(--dim);font-size:12.5px}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:56px}
+.gallery figure{border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:rgba(8,7,15,.72);backdrop-filter:blur(6px)}
+.ga{grid-column:span 7;height:440px}.gb{grid-column:span 5;height:440px}
+.gc{grid-column:span 4;height:300px}.gd{grid-column:span 4;height:300px}.ge{grid-column:span 4;height:300px}
+.changes{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chg{border:1px solid var(--line);border-radius:18px;padding:26px 28px;display:grid;grid-template-rows:auto auto 1fr;gap:10px}
+.chg .mono{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.chg .heard{font-size:16px;color:var(--muted)}
+.chg .did{font-size:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.chg .did::before{content:"→ ";color:var(--magenta);font-weight:700}
+
+/* findings */
+.vote{margin-top:48px;display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.vbar{display:flex;height:84px;border-radius:14px;overflow:hidden;font-weight:700}
+.vbar div{display:flex;align-items:center;padding:0 22px;font-size:20px}
+.vbar .v1{flex:2;background:linear-gradient(120deg,#1e6f7a,var(--teal));color:#05121a}
+.vbar .v2{flex:7;background:linear-gradient(120deg,var(--violet),var(--magenta));justify-content:flex-end}
+.vlabels{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.06em}
+.big7{font-size:clamp(80px,11vw,150px);font-weight:700;letter-spacing:-.06em;line-height:.9}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:80px}
+.theme{border-radius:22px;padding:30px;border:1px solid var(--line);background:var(--card)}
+.theme.one{background:linear-gradient(170deg,rgba(69,227,207,.09),var(--card) 50%)}
+.theme.two{background:linear-gradient(170deg,rgba(255,79,184,.10),var(--card) 50%)}
+.theme h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.theme h3 .mono{font-size:13px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+.theme.one h3 .mono{color:var(--teal)} .theme.two h3 .mono{color:var(--magenta)}
+.notes{display:flex;flex-wrap:wrap;gap:12px}
+.note{width:calc(50% - 6px);min-height:116px;padding:16px 16px 14px;color:#1b1a24;font-size:15.5px;line-height:1.35;font-weight:500;border-radius:3px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7);transition:transform .3s}
+.note small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:6px;font-weight:700}
+.note.r{background:var(--rose)}.note.t{background:var(--thorn)}.note.b{background:var(--bud)}
+.note:nth-child(odd){transform:rotate(-1.2deg)}.note:nth-child(even){transform:rotate(1deg)}
+.note:hover{transform:rotate(0) translateY(-3px)}
+.insight{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ins{padding:28px;border-radius:18px;border:1px solid var(--line)}
+.ins .mono{color:var(--violet);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.ins h3{font-size:21px;margin:10px 0 8px}
+.ins p{font-size:15.5px;color:var(--muted)}
+.callout{margin-top:24px;padding:28px 32px;border-radius:18px;background:linear-gradient(110deg,rgba(125,92,255,.18),rgba(255,79,184,.10));border:1px solid rgba(125,92,255,.35);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.callout .chip{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--magenta);color:var(--magenta);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.callout p{font-size:17px}
+
+/* kit */
+.kit{background:var(--lav);color:#12111a}
+.kit .eyebrow{color:#5b3fe0}.kit .eyebrow::after{background:linear-gradient(90deg,#5b3fe0,transparent)}
+.kit .lede{color:#4a4b5e}.kit .lede strong{color:#12111a}
+.kit .title-lines{filter:invert(1);opacity:.85;max-width:560px;margin-bottom:28px}
+.kit-why{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:48px}
+.kw{background:#fff;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;border:1px solid #d5d8e4}
+.kw .mono{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a8ca3;display:block;margin-bottom:6px}
+.kw p{font-size:15px;line-height:1.45;color:#3b3c4e}
+.kw .fix p{color:#12111a;font-weight:500}
+.kw .fix .mono{color:#c4258a}
+.pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}
+.pc{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #d5d8e4;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-5px);box-shadow:0 24px 50px -24px rgba(40,20,90,.35)}
+.pc .vis{aspect-ratio:4/3;background:#f4f5fa;border-bottom:1px solid #e3e5ee;position:relative;overflow:hidden;padding:16px}
+.pc .bd{padding:18px 20px 22px}
+.pc .mono{font-size:12px;color:#8a8ca3;letter-spacing:.1em}
+.pc h3{font-size:18px;margin:6px 0 6px}
+.pc p{font-size:14.5px;color:#4a4b5e;line-height:1.45}
+/* mini visuals */
+.v-time{display:flex;flex-direction:column;gap:6px;height:100%;justify-content:center}
+.v-time i{display:block;height:13px;border-radius:4px}
+.v-cards{display:flex;gap:10px;height:100%;align-items:center;justify-content:center}
+.v-cards div{width:44%;height:88%;border-radius:10px;background-size:cover;background-position:center;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.v-cards div:first-child{transform:rotate(-4deg)}.v-cards div:last-child{transform:rotate(4deg)}
+.v-rtb{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%}
+.v-rtb>div{border:1.5px dashed #c7cad8;border-radius:8px;position:relative;padding:20px 6px 6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.v-rtb>div::before{content:attr(data-l);position:absolute;top:4px;left:7px;font-family:var(--mono);font-size:10px;color:#8a8ca3}
+.v-rtb i{width:24px;height:20px;border-radius:2px}
+.v-mx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:100%}
+.v-mx div{border-top:2.5px solid #12111a;padding-top:6px;font-family:var(--mono);font-size:10px;color:#4a4b5e;display:flex;flex-direction:column;gap:5px}
+.v-mx i{height:16px;border-radius:2px;width:80%}
+.v-vote{display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center;height:100%}
+.v-vote i{width:22px;height:22px;border-radius:50%;background:#5b3fe0}
+.v-vote i:nth-child(3n){background:#c4258a}.v-vote i:nth-child(4n){background:#1aa597}
+.v-fb{display:flex;flex-direction:column;gap:7px;justify-content:center;height:100%}
+.v-fb div{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:#4a4b5e}
+.v-fb b{width:36px;height:20px;border-radius:2px;flex-shrink:0}
+.v-script{height:100%;display:flex;flex-direction:column;gap:7px;justify-content:center;padding:0 8px}
+.v-script i{height:6px;border-radius:3px;background:#d3d6e2}
+.v-script i.h{height:9px;width:46%;background:#12111a}
+.v-cap{display:grid;grid-template-columns:.6fr .6fr 2fr;gap:4px;height:100%;align-content:center;font-family:var(--mono);font-size:10px;color:#8a8ca3}
+.v-cap span{border-bottom:1px solid #12111a;padding-bottom:3px}
+.v-cap i{height:14px;border-bottom:1px solid #d3d6e2}
+.kit-cta{margin-top:56px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn.dark{background:#12111a;color:#fff}
+.btn.dark:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(91,63,224,.7)}
+.btn.ghost{border:1.5px solid #12111a;color:#12111a}
+.btn.ghost:hover{background:#12111a;color:#fff}
+.kit-note{font-size:14px;color:#6a6c80;max-width:52ch}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:80px;padding-top:40px;border-top:1px solid #c9ccda}
+.principles b{display:block;font-size:17px;margin-bottom:6px}
+.principles p{font-size:15px;color:#4a4b5e;line-height:1.5}
+.principles .mono{color:#5b3fe0;font-size:13px}
+
+
+/* tandem */
+.tandem{background:linear-gradient(180deg,var(--bg) 0%,#110d1f 50%,var(--bg) 100%)}
+.sub-h{font-size:clamp(26px,2.6vw,34px);margin:96px 0 12px;letter-spacing:-.02em}
+.sys{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:16px;align-items:center;margin-top:48px}
+.sys-node{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card)}
+.sys-node.hub{border-color:rgba(125,92,255,.55);background:linear-gradient(160deg,rgba(125,92,255,.2),var(--card) 60%)}
+.sys-node .mono{font-size:12.5px;color:var(--dim)}
+.sys-node b{display:block;font-size:19px;margin:6px 0 4px}
+.sys-node p{font-size:15px;color:var(--muted)}
+.sys-arrow{font-size:26px;color:var(--violet)}
+.wear{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.wr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column}
+.wr-art{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--ink);background:radial-gradient(circle at 50% 60%,rgba(125,92,255,.28),transparent 70%),#0c0a16;border:1px solid var(--line)}
+.wr-art svg{width:78%;height:auto;overflow:visible}
+.wr:nth-child(1) .wr-art{color:var(--teal)}.wr:nth-child(2) .wr-art{color:#a99cff}.wr:nth-child(3) .wr-art{color:var(--magenta)}.wr:nth-child(4) .wr-art{color:#e3f27a}
+.blink{animation:bl 1.6s infinite}.d1{animation-delay:.3s}.d2{animation-delay:.6s}.d3{animation-delay:.9s}
+.pulse{animation:bl 1.2s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
+.wr-tag{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.wr h4{font-size:20px;letter-spacing:-.015em;margin:4px 0 12px}
+.wr dl{font-size:14px;line-height:1.45}
+.wr dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+.wr dd{color:var(--muted)}
+.lang{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px}
+.lg{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
+.lg svg{width:100%;height:50px;margin-bottom:12px}
+.lg path{fill:none;stroke:url(#none);stroke:var(--magenta);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.lg:nth-child(1) path{stroke:var(--teal)}.lg:nth-child(2) path{stroke:#6fb7ff}.lg:nth-child(3) path{stroke:var(--magenta)}.lg:nth-child(4) path{stroke:var(--violet)}.lg:nth-child(5) path{stroke:#e3f27a}
+.lg b{font-size:19px;display:block;margin-bottom:4px}
+.lg p{font-size:14.5px;color:var(--muted);line-height:1.45}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:40px}
+.ph,.theme,.wr,.lg,.sh{min-width:0}
+.ph{display:flex;flex-direction:column;gap:16px}
+.scr{aspect-ratio:9/18.5;border-radius:30px;border:6px solid #23202f;background:#f4f3fa;color:#14121f;padding:12px 12px 14px;display:flex;flex-direction:column;gap:7px;box-shadow:0 30px 60px -30px rgba(125,92,255,.6);overflow:hidden;font-size:12px;line-height:1.35}
+.scr.dark2{background:#0f0d1a;color:var(--ink)}
+.st{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;opacity:.7;margin-bottom:4px}
+.s-k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b5ce0}
+.s-h{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:4px}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:#fff;border:1.5px solid #e2e1ec}
+.opt.on{border-color:#6b5ce0;background:#f0edff}
+.opt i,.mates i{width:22px;height:22px;border-radius:7px;background:var(--c);flex-shrink:0}
+.opt b{display:block;font-size:12.5px}.opt small{font-size:10px;color:#77768a}
+.opt em{margin-left:auto;font-style:normal;color:#6b5ce0;font-weight:700}
+.s-btn{margin-top:auto;text-align:center;padding:10px;border-radius:999px;background:#14121f;color:#fff;font-weight:700;font-size:12px}
+.s-btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.s-btn.pause{background:var(--magenta);color:#fff}
+.sl span{font-size:11.5px;font-weight:600}
+.tr{height:8px;border-radius:99px;background:#e2e1ec;margin-top:5px;position:relative}
+.tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--violet));position:relative}
+.tr i::after{content:"";position:absolute;right:-7px;top:-4px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fff;border-radius:12px;border:1.5px solid #e2e1ec}
+.tg span{font-size:12px;font-weight:600}.tg small{display:block;font-weight:400;font-size:10px;color:#77768a}
+.tg b{width:32px;height:18px;border-radius:99px;background:#6b5ce0;position:relative;flex-shrink:0}
+.tg b::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sync{position:relative;height:150px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+.ring{position:absolute;border-radius:50%;border:2px solid #6b5ce0;animation:rp 2.4s infinite}
+.r1{width:70px;height:70px}.r2{width:110px;height:110px;opacity:.5;animation-delay:.4s}.r3{width:150px;height:150px;opacity:.25;animation-delay:.8s}
+@keyframes rp{0%,100%{transform:scale(.94)}50%{transform:scale(1.04)}}
+.core{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet),var(--magenta));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;position:relative}
+.team{display:flex;justify-content:center;gap:6px}
+.team span{width:30px;height:30px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#14121f}
+.s-note{font-size:10.5px;color:#77768a;text-align:center;line-height:1.35}
+.dark2 .s-note{color:var(--dim)}
+.mates{display:flex;flex-direction:column;gap:6px}
+.mates div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#1a1727;font-size:11.5px}
+.mates em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--teal)}
+.scr .two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.scr .two .s-btn{margin:0}
+.hl{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;background:#fff;border-radius:12px;border:1.5px solid #e2e1ec}
+.hl b{font-size:11px;padding:3px 7px;border-radius:99px;background:var(--c);flex-shrink:0}
+.hl span{font-size:11.5px}
+.ph figcaption{font-size:14.5px;color:var(--muted);line-height:1.45}
+.ph figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.modes{margin-top:28px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.modes table{width:100%;border-collapse:collapse;font-size:15px}
+.modes th{font-family:var(--mono);font-weight:400;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:16px 18px;border-bottom:1px solid var(--line)}
+.modes td{padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted)}
+.modes td:first-child{color:var(--ink);font-weight:600}
+.modes tr.tog td{border-bottom:0;background:linear-gradient(90deg,rgba(255,79,184,.12),rgba(125,92,255,.08));color:var(--ink)}
+.modes tr.tog td:first-child{color:var(--magenta)}
+.shaped{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.sh{border-radius:18px;padding:22px;border:1px solid var(--line)}
+.sh .q{font-style:italic;color:var(--muted);font-size:15px;padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:14px}
+.sh .a{font-size:15.5px}
+.sh .a::before{content:"→ ";color:var(--magenta);font-weight:700}
+@media (max-width:980px){.wear,.shaped{grid-template-columns:1fr 1fr}.lang{grid-template-columns:repeat(3,1fr)}.phones{grid-template-columns:repeat(3,1fr)}.sys{grid-template-columns:1fr}.sys-arrow{transform:rotate(90deg);text-align:center}.modes{overflow-x:auto}.modes table{min-width:720px}}
+@media (max-width:620px){.wear,.shaped,.lang{grid-template-columns:1fr}.phones{grid-template-columns:1fr;max-width:300px;margin-left:auto;margin-right:auto}}
+@media (prefers-reduced-motion:reduce){.blink,.pulse,.ring{animation:none}}
+
+/* reflection */
+.refl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.rf{padding:30px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.rf .n{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.rf h3{font-size:20px;margin:14px 0 10px}
+.rf p{font-size:15.5px;color:var(--muted)}
+.next{margin-top:24px;padding:30px 34px;border-radius:20px;border:1px dashed rgba(255,255,255,.18)}
+.next p{color:var(--muted);font-size:16.5px}
+
+footer{padding:90px 0 60px;border-top:1px solid var(--line)}
+footer .big{font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.05;max-width:16ch}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.links a{font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-decoration:none;padding:10px 18px;border:1px solid var(--line);border-radius:999px;transition:border-color .2s,color .2s}
+.links a:hover{border-color:var(--magenta);color:var(--magenta)}
+.credits{margin-top:64px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.04em}
+
+/* reveal: only hides when JS is running, so print/PDF shows everything */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{.js .rv{opacity:1;transform:none}nav{position:absolute}.hero{min-height:0;padding:150px 0 90px}}
+
+@media (max-width:980px){
+  .meta,.stats{grid-template-columns:repeat(2,1fr)}
+  .role-grid,.access,.vote,.scen,.themes{grid-template-columns:1fr;gap:32px}
+  .flow,.evo,.insight,.refl{grid-template-columns:1fr 1fr}
+  .powers,.pieces{grid-template-columns:1fr 1fr}
+  .principles{grid-template-columns:1fr 1fr}
+  .changes,.kit-why,.boards{grid-template-columns:1fr}
+  .ros-legend{grid-template-columns:1fr 1fr}
+  .ga,.gb{grid-column:span 12;height:340px}.gc,.gd,.ge{grid-column:span 6;height:240px}
+}
+@media (max-width:620px){
+  body{font-size:17px}.wrap{padding:0 20px}section{padding:84px 0}
+  nav ul{gap:16px;font-size:12px}nav ul li:nth-child(n+3){display:none}
+  .meta,.stats,.flow,.evo,.insight,.refl,.powers,.pieces,.principles,.ros-legend,.signals{grid-template-columns:1fr}
+  .hmw{padding:36px 26px}.note{width:100%}.kw{grid-template-columns:1fr}
+  .gc,.gd,.ge{grid-column:span 12}
+  .ros-bar div{font-size:0;padding:0}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="https://rachelmchen.com/"><i></i>Rachel Chen</a>
+    <ul>
+      <li><a href="#futures">Futures</a></li>
+      <li><a href="#intervention">Intervention</a></li>
+      <li><a href="#workshop">Workshop</a></li>
+      <li><a href="#tandem">Tandem</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap" style="position:relative">
+    <img class="title-lines rv" src="img/title-lines.png" alt="Entertainment">
+    <div class="eyebrow rv">Case study · Design futures · Co-design</div>
+    <h1 class="rv">Feel it <span class="grad">together.</span></h1>
+    <p class="lede rv">How could technology bring live audiences closer together instead of pulling them apart? I explored this question with my team through futures research, a wearable prototype and two co-design workshops. Then I took our intervention further on my own, turning it into <strong>Tandem</strong>, a haptic kit and app that only work when people are together.</p>
+    <dl class="meta rv">
+      <div><dt>My role</dt><dd>Facilitator, storyboard &amp; video prototype, product &amp; UI design</dd></div>
+      <div><dt>Team</dt><dd>Annabelle, Alfonzo &amp; Rachel</dd></div>
+      <div><dt>Context</dt><dd>Duke DTI · DESIGNTK 540<br>Fall 2026</dd></div>
+      <div><dt>Methods</dt><dd>Signals, scenarios, backcasting, Rose/Thorn/Bud, creative matrix</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <figure class="band rv"><img src="img/postits.jpeg" alt="Workshop participants writing sticky notes in front of the Entertainment scenario poster"></figure>
+    <p class="cap rv">My team members and I facilitated a co-design workshop.</p>
+    <div class="stats">
+      <div class="stat rv"><b class="grad">2</b><span>futures scenarios, presented without telling participants which one we preferred</span></div>
+      <div class="stat rv"><b class="grad">2</b><span>45-minute co-design workshops, iterated after a dry run</span></div>
+      <div class="stat rv"><b class="grad">9</b><span>participants who wrote, built on and voted on interventions</span></div>
+      <div class="stat rv"><b class="grad">7/9</b><span>chose the future where tech is built into shared physical spaces</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLE -->
+<section style="padding-top:40px">
+  <div class="wrap role-grid">
+    <div>
+      <div class="eyebrow rv">01 · My role</div>
+      <h2 class="rv">Making the futures tangible, then running the room.</h2>
+      <p class="lede rv">We were a team of three. I made the parts people could see and use, like the storyboard, the prototype video, the posters and the materials. During the workshop I co-ran the second half.</p>
+    </div>
+    <ul class="role-list rv">
+      <li><span>01</span><div><b>Storyboard &amp; video prototype</b><p>Drew the superpower escape-room storyboard and shot and edited the prototype video for our final intervention.</p></div></li>
+      <li><span>02</span><div><b>Materials &amp; posters</b><p>Prepped the scenario poster, Rose/Thorn/Bud paper, matrix charts and sticky-note color system.</p></div></li>
+      <li><span>03</span><div><b>Facilitation</b><p>Guided teams at the Scenario 2 matrix chart with Alfonzo and led the closing feedback discussion.</p></div></li>
+      <li><span>04</span><div><b>Documentation</b><p>Photographed every board before and after each activity so we could analyze the outputs.</p></div></li>
+      <li><span>05</span><div><b>Individual iteration</b><p>Pushed our intervention into a product: wearable specs, a haptic language and a companion app called <a href="#tandem">Tandem</a>.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FUTURES -->
+<section id="futures">
+  <div class="wrap">
+    <div class="eyebrow rv">02 · Signals → Scenarios</div>
+    <h2 class="rv">Two possible futures of entertainment.</h2>
+    <p class="lede rv">We started with signals of change that are already happening today. We followed them forward into two futures that pull in opposite directions.</p>
+    <div class="signals">
+      <div class="signal rv"><span class="mono">Signal 01</span><p>Video games are becoming social hubs and venues for group entertainment.</p></div>
+      <div class="signal rv"><span class="mono">Signal 02</span><p>People are co-designing immersive experiences with wearable technology.</p></div>
+    </div>
+    <div class="scen">
+      <article class="sc one rv">
+        <div class="img"><img src="img/s1.jpg" alt="Wireframe head wearing a glowing VR headset"><span class="tag">Scenario 1</span></div>
+        <div class="body">
+          <h3>Digital Worlds</h3>
+          <p>Entertainment becomes fully individualized. Friends meet as avatars in immersive virtual worlds that each person customizes for themselves.</p>
+          <p class="story">Concert night: you and your friends drop into a show from your own living rooms. Each of you sees a different stage, built around your own taste.</p>
+        </div>
+      </article>
+      <article class="sc two rv">
+        <div class="img"><img src="img/s2.jpg" alt="Hands touching a glowing interactive table surface"><span class="tag">Scenario 2</span></div>
+        <div class="body">
+          <h3>Physical Integration</h3>
+          <p>Digital technology is built into shared physical spaces that respond to people being there together.</p>
+          <p class="story">Concert night: you meet at the venue. The floor lights up where the crowd moves, and the show reacts to everyone in the room.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="flow">
+      <div class="rv"><span class="mono">Backcast 01</span><h3>More dependence on tech</h3><p>Entertainment runs through personal devices more and more.</p></div>
+      <div class="rv"><span class="mono">Backcast 02</span><h3>Live venues closing</h3><p>Places to gather in person get harder to find.</p></div>
+      <div class="rv"><span class="mono">Backcast 03</span><h3>A need for new meeting spaces</h3><p>People look for other places to come together.</p></div>
+      <div class="rv"><span class="mono">Opportunity</span><h3>Balance tech &amp; connection</h3><p>Use technology to bring people together in person, not to replace being together.</p></div>
+    </div>
+
+    <div class="hmw rv">
+      <div class="eyebrow">Our opportunity</div>
+      <q>How might we design shared entertainment experiences with accessible tech that promote human connection?</q>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVENTION -->
+<section id="intervention" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow rv">03 · Intervention</div>
+    <h2 class="rv">From a haptic vest to a <span class="grad">superpower escape room.</span></h2>
+    <p class="lede rv">Our first concept helped people <strong>receive</strong> an experience. Looking at it through an inclusive design lens pushed us toward one where each person's way of sensing becomes something they <strong>contribute</strong> to the group.</p>
+
+    <div class="evo">
+      <div class="rv"><span class="mono">V1 · Concert kit</span><h3>Haptic vest + headphones</h3><p>Let d/Deaf and sound-sensitive fans feel the music. But it only worked for concerts, and each person still experienced the show alone.</p></div>
+      <div class="rv"><span class="mono">V2 · Flexible system</span><h3>Gloves, glasses, vest, headphones</h3><p>A modular kit that adapts to many kinds of live experiences, with sound, light and vibration levels each person can adjust.</p></div>
+      <div class="now rv"><span class="mono">V3 · Final iteration</span><h3>Superpower escape room</h3><p>Each piece of the kit is a "superpower" that reveals a clue only its wearer can sense, so the team has to work together to escape.</p></div>
+    </div>
+
+    <figure class="video rv">
+      <video src="img/prototype.mp4" poster="img/prototype-poster.jpg" controls playsinline preload="metadata"></video>
+    </figure>
+    <p class="cap rv">Video prototype I shot and edited: Doctor Strange can only see the ball, and Black Panther can only hear the cues. They have to talk to each other to get the ball out.</p>
+
+    <div class="boards">
+      <figure class="rv"><img src="img/storyboard-1.jpg" alt="Storyboard part 1: welcome, intro video, everyone gets a power, aerial map of the room, first challenge"></figure>
+      <figure class="rv"><img src="img/storyboard-2.jpg" alt="Storyboard part 2: players communicate across a wall to guide a ball through a maze and unlock the key"></figure>
+    </div>
+    <p class="cap rv">My storyboard: from check-in to Puzzle #1, where players on either side of a wall guide a ball through a maze to unlock the key.</p>
+
+  </div>
+</section>
+
+<!-- WORKSHOP -->
+<section id="workshop">
+  <div class="wrap">
+    <div class="eyebrow rv">04 · Co-design workshop</div>
+    <h2 class="rv">45 minutes to imagine, critique and build.</h2>
+    <p class="lede rv">We showed both futures neutrally and never revealed which one we preferred, because <strong>the goal was to learn theirs</strong>. Each activity built toward the group's top three interventions.</p>
+
+    <div class="ros rv">
+      <div class="ros-bar">
+        <div style="flex:2;background:#c9cbe0">Intro</div>
+        <div style="flex:3;background:#a99cff">Futures</div>
+        <div style="flex:8;background:var(--rose)">Rose · Thorn · Bud</div>
+        <div style="flex:22;background:linear-gradient(90deg,var(--teal),var(--violet))">Creative matrix · switch scenarios at halftime · dot vote</div>
+        <div style="flex:2;background:var(--bud)">Vote</div>
+        <div style="flex:8;background:var(--magenta);color:#fff">Feedback &amp; close</div>
+      </div>
+      <div class="ros-axis"><span>0:00</span><span>0:13</span><span>0:35</span><span>0:45</span></div>
+      <div class="ros-legend">
+        <div><span class="mono">0:05–0:13</span><b>Rose, Thorn, Bud</b>Everyone writes at least one rose, thorn and bud for <em>both</em> scenarios, then shares one aloud from each.</div>
+        <div><span class="mono">0:13–0:35</span><b>Creative matrix</b>Teams turn the notes into interventions across Tech, Community and Policy, then switch scenarios and build on each other's ideas.</div>
+        <div><span class="mono">0:35–0:45</span><b>Vote &amp; feedback</b>A neutral "Which future would you rather live in?" vote, then I Like / I Wish / What If feedback.</div>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <figure class="ga rv"><img src="img/w3.jpg" alt="Participants laughing around a Rose Thorn Bud board"><figcaption>Rose, Thorn, Bud · Workshop 2</figcaption></figure>
+      <figure class="gb rv"><img src="img/w4.jpg" alt="Participant placing sticky notes on a Policy, Technology, Community matrix on a whiteboard"><figcaption>Creative matrix</figcaption></figure>
+      <figure class="gc rv"><img src="img/w2.jpg" alt="Participants debating an idea"><figcaption>Building on ideas</figcaption></figure>
+      <figure class="gd rv"><img src="img/w6.jpg" alt="Workshop 1 participants writing at the table"><figcaption>Workshop 1</figcaption></figure>
+      <figure class="ge rv"><img src="img/w5.jpg" alt="Close-up of sticky notes split by scenario"><figcaption>Notes split by scenario</figcaption></figure>
+    </div>
+
+    <h3 class="rv" style="margin-top:96px;font-size:30px">What our dry run changed</h3>
+    <div class="changes">
+      <div class="chg rv"><span class="mono">Scenarios</span><p class="heard">The two futures didn't feel different enough.</p><p class="did">We rewrote the intro as the same concert night told two ways, and kept both neutral.</p></div>
+      <div class="chg rv"><span class="mono">Rose, Thorn, Bud</span><p class="heard">People only wrote for one scenario, and they wanted more time to talk.</p><p class="did">We said "both scenarios" clearly, added sharing time, and moved the notes from the wall to the middle of the table.</p></div>
+      <div class="chg rv"><span class="mono">Creative matrix</span><p class="heard">It was the favorite activity, but the x/y axes confused people.</p><p class="did">We switched to three columns, split teams <em>before</em> explaining, and had teams switch scenarios halfway.</p></div>
+      <div class="chg rv"><span class="mono">Our intervention</span><p class="heard">Sharing ours right after theirs felt like we were saying "ours is better."</p><p class="did">We ended with their work at the center and put our prototype by the door as an optional thing to react to.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINDINGS -->
+<section id="findings" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow rv">05 · What we heard</div>
+    <h2 class="rv">People chose the room over the headset.</h2>
+    <div class="vote">
+      <div class="rv"><div class="big7 grad">7 of 9</div><p class="lede" style="margin-top:14px">participants said they'd rather live in the Physical Integration future.</p></div>
+      <div class="rv">
+        <div class="vbar"><div class="v1">2</div><div class="v2">7</div></div>
+        <div class="vlabels"><span>Digital Worlds</span><span>Physical Integration</span></div>
+      </div>
+    </div>
+
+    <div class="themes">
+      <div class="theme one rv">
+        <h3>Digital Worlds <span class="mono">Scenario 1</span></h3>
+        <div class="notes">
+          <div class="note r"><small>Rose</small>Helps those who don't have mobility to socialize</div>
+          <div class="note r"><small>Rose</small>Exciting to meet friends @ the comfort of home</div>
+          <div class="note t"><small>Thorn</small>Overstimulating to some with sensory issues</div>
+          <div class="note t"><small>Thorn</small>Everyone in their own interaction and hooked to gadgets more</div>
+        </div>
+      </div>
+      <div class="theme two rv">
+        <h3>Physical Integration <span class="mono">Scenario 2</span></h3>
+        <div class="notes">
+          <div class="note r"><small>Rose</small>Great to have a venue to meet up with friends and meet new people IRL</div>
+          <div class="note b"><small>Bud</small>Maintain in-person interaction with the aid of gadgets</div>
+          <div class="note t"><small>Thorn</small>Taking focus away from the actual reason to be there</div>
+          <div class="note t"><small>Thorn</small>Data gathering out the wazoo</div>
+        </div>
+      </div>
+    </div>
+    <p class="cap rv">Transcribed from participants' sticky notes.</p>
+
+    <div class="insight">
+      <div class="ins rv"><span class="mono">Insight 01</span><h3>Connection and safety come first</h3><p>In both futures, people judged the technology by whether it brought them together and kept them safe, not by how advanced it was.</p></div>
+      <div class="ins rv"><span class="mono">Insight 02</span><h3>Tech doesn't include people on its own</h3><p>The same hopes (accessibility, personalization) and fears (overstimulation, privacy, hacking) showed up in both futures. Inclusion has to be designed on purpose.</p></div>
+      <div class="ins rv"><span class="mono">Insight 03</span><h3>The futures may not be either/or</h3><p>People valued personalization from Scenario 1 and togetherness from Scenario 2. The best future may combine strengths of both.</p></div>
+    </div>
+    <div class="callout rv">
+      <span class="chip">Co-design moment</span>
+      <p>Without seeing our prototype, participants came up with <strong>"Calm Tech"</strong>: wearable gear that heightens an experience in a subtle way. That's very close to our haptic kit, which told us we were on the right track.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TANDEM: individual iteration -->
+<section id="tandem" class="tandem">
+  <div class="wrap">
+    <div class="eyebrow rv">06 · Individual iteration</div>
+    <h2 class="rv">Tandem: from storyboard to product.</h2>
+    <p class="lede rv">Our team took the intervention as far as a storyboard and a video. On my own, I pushed it into a product: I defined each wearable and its haptics, designed a shared vibration language, and designed the app that ties the kit together. I named it <strong>Tandem</strong> because none of it works alone.</p>
+
+    <!-- system -->
+    <div class="sys rv">
+      <div class="sys-node"><span class="mono">01</span><b>4 wearables</b><p>Glasses, headphones, gloves and a vest. Each one gives its wearer a "power."</p></div>
+      <div class="sys-arrow">⟷</div>
+      <div class="sys-node hub"><span class="mono">02</span><b>Room hub</b><p>Pairs the kit locally and runs the puzzles, the show or the scene.</p></div>
+      <div class="sys-arrow">⟷</div>
+      <div class="sys-node"><span class="mono">03</span><b>Companion app</b><p>Check-in, sense tuning, team pairing and the recap afterward.</p></div>
+    </div>
+
+    <!-- wearables -->
+    <h3 class="sub-h rv">The wearables</h3>
+    <p class="lede rv" style="font-size:18px">Every power has a <strong>main sense and a backup sense</strong>, so anyone can take any power. Everything is adjustable, and everything can be turned off.</p>
+    <div class="wear">
+      <article class="wr rv">
+        <div class="wr-art">
+          <svg viewBox="0 0 160 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="52" height="32" rx="12"/><rect x="90" y="26" width="52" height="32" rx="12"/><path d="M70 38c6-6 14-6 20 0M18 34 4 28M142 34l14-6"/><circle cx="44" cy="42" r="3" fill="currentColor" stroke="none" class="blink"/><circle cx="116" cy="42" r="3" fill="currentColor" stroke="none" class="blink"/><path d="M8 30l-2 6" stroke-width="4" class="pulse"/></svg>
+        </div>
+        <span class="wr-tag">Glasses · See</span>
+        <h4>Hidden symbols</h4>
+        <dl>
+          <dt>Main</dt><dd>A see-through display shows symbols and paths that no one else can see.</dd>
+          <dt>Backup</dt><dd>The same symbols are traced as pulses on the temples and fingertips.</dd>
+          <dt>Haptics</dt><dd>Small tappers in the temple arms</dd>
+          <dt>At a concert</dt><dd>Live captions and visualized sound</dd>
+        </dl>
+      </article>
+      <article class="wr rv">
+        <div class="wr-art">
+          <svg viewBox="0 0 160 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 58V44a40 34 0 0 1 80 0v14"/><rect x="28" y="46" width="20" height="28" rx="8"/><rect x="112" y="46" width="20" height="28" rx="8"/><path d="M14 54c-4 6-4 10 0 16M146 54c4 6 4 10 0 16" class="pulse"/></svg>
+        </div>
+        <span class="wr-tag">Headphones · Hear</span>
+        <h4>Correct sequences</h4>
+        <dl>
+          <dt>Main</dt><dd>Spatial audio cues point toward clues and play the right order of tones.</dd>
+          <dt>Backup</dt><dd>The sequence becomes a rhythm pattern in the vest.</dd>
+          <dt>Haptics</dt><dd>Bass transducers in the ear cups</dd>
+          <dt>At a concert</dt><dd>A personal mix with adjustable volume, for sound-sensitive fans</dd>
+        </dl>
+      </article>
+      <article class="wr rv">
+        <div class="wr-art">
+          <svg viewBox="0 0 160 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M58 76V44M58 44V16a5 5 0 0 1 10 0v26M68 40V10a5 5 0 0 1 10 0v30M78 40V14a5 5 0 0 1 10 0v28M88 42V22a5 5 0 0 1 10 0v30c0 14-8 24-22 24H70c-6 0-10-4-14-10L44 50a5 5 0 0 1 8-6l6 8"/><g fill="currentColor" stroke="none"><circle cx="63" cy="17" r="2.6" class="blink"/><circle cx="73" cy="11" r="2.6" class="blink d1"/><circle cx="83" cy="15" r="2.6" class="blink d2"/><circle cx="93" cy="23" r="2.6" class="blink d3"/></g></svg>
+        </div>
+        <span class="wr-tag">Gloves · Touch &amp; move</span>
+        <h4>Feel and control</h4>
+        <dl>
+          <dt>Main</dt><dd>Fingertip vibrations let you feel rhythms and textures. Motion sensors turn hand gestures into actions, like guiding the ball.</dd>
+          <dt>Backup</dt><dd>On-screen gesture guides in the glasses or app</dd>
+          <dt>Haptics</dt><dd>5 fingertip motors and 1 in the palm</dd>
+          <dt>At a concert</dt><dd>Feel each instrument on a different finger</dd>
+        </dl>
+      </article>
+      <article class="wr rv">
+        <div class="wr-art">
+          <svg viewBox="0 0 160 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M56 6l-16 10v58h80V16L104 6c-4 10-12 14-24 14S60 16 56 6z"/><g fill="currentColor" stroke="none"><circle cx="62" cy="34" r="2.6" class="blink"/><circle cx="80" cy="34" r="2.6" class="blink d1"/><circle cx="98" cy="34" r="2.6" class="blink d2"/><circle cx="62" cy="50" r="2.6" class="blink d1"/><circle cx="80" cy="50" r="2.6" class="blink d2"/><circle cx="98" cy="50" r="2.6" class="blink d3"/><circle cx="62" cy="64" r="2.6" class="blink d2"/><circle cx="80" cy="64" r="2.6" class="blink d3"/><circle cx="98" cy="64" r="2.6" class="blink"/></g></svg>
+        </div>
+        <span class="wr-tag">Vest · Feel</span>
+        <h4>Rhythm and direction</h4>
+        <dl>
+          <dt>Main</dt><dd>A grid of 16 vibration zones maps beats, directions and teammates' signals onto your torso.</dd>
+          <dt>Backup</dt><dd>The same rhythm plays as tones in the headphones.</dd>
+          <dt>Haptics</dt><dd>16 zones, front and back</dd>
+          <dt>At a concert</dt><dd>Feel the bass and drums, which is the original V1 use</dd>
+        </dl>
+      </article>
+    </div>
+
+    <!-- haptic language -->
+    <h3 class="sub-h rv">A shared haptic language</h3>
+    <p class="lede rv" style="font-size:18px">If every device buzzed differently, players would spend the game decoding them. I designed <strong>five patterns</strong> that mean the same thing on every wearable, so you learn them once and can use them anywhere.</p>
+    <div class="lang">
+      <div class="lg rv"><svg viewBox="0 0 200 50"><path d="M0 25h80l6-18 6 36 6-18h102"/></svg><b>Tap</b><p>One short pulse: "Look here."</p></div>
+      <div class="lg rv"><svg viewBox="0 0 200 50"><path d="M0 25h20l5-10 5 20 5-10h25l5-14 5 28 5-14h25l5-18 5 36 5-18h70"/></svg><b>Ripple</b><p>Pulses that grow and move across the body: "This way."</p></div>
+      <div class="lg rv"><svg viewBox="0 0 200 50"><path d="M0 25h50l6-16 6 32 6-16h6l6-12 6 24 6-12h50l6-16 6 32 6-16h6l6-12 6 24 6-12h2"/></svg><b>Heartbeat</b><p>A double beat: "Your teammate is nearby, and powers are on."</p></div>
+      <div class="lg rv"><svg viewBox="0 0 200 50"><path d="M0 25h30c4-12 6-12 10 0s6 12 10 0 6-12 10 0 6 12 10 0 6-12 10 0 6 12 10 0 6-12 10 0 6 12 10 0 6-12 10 0 6 12 10 0h30"/></svg><b>Rumble</b><p>A long, steady vibration: "You solved it."</p></div>
+      <div class="lg rv"><svg viewBox="0 0 200 50"><path d="M0 25h20l3-12 3 24 3-12h28l3-12 3 24 3-12h12l3-12 3 24 3-12h28l3-12 3 24 3-12h12l3-12 3 24 3-12h34"/></svg><b>Tick</b><p>A rhythm to copy: "Repeat this sequence."</p></div>
+    </div>
+
+    <!-- app -->
+    <h3 class="sub-h rv">The companion app</h3>
+    <p class="lede rv" style="font-size:18px">The app takes care of setup, so the room can stay about the people in it. During the game it stays in your pocket.</p>
+    <div class="phones">
+      <figure class="ph rv"><div class="scr">
+        <div class="st"><span>9:41</span><span>●●●</span></div>
+        <p class="s-k">Step 1 of 3 · Check-in</p>
+        <p class="s-h">How do you like to sense the world?</p>
+        <div class="opt on"><i style="--c:var(--teal)"></i><div><b>Seeing</b><small>Glasses · Iron Man</small></div><em>✓</em></div>
+        <div class="opt"><i style="--c:var(--violet)"></i><div><b>Hearing</b><small>Headphones · Black Panther</small></div></div>
+        <div class="opt"><i style="--c:var(--magenta)"></i><div><b>Touch &amp; motion</b><small>Gloves · Doctor Strange</small></div></div>
+        <div class="opt"><i style="--c:#e3f27a"></i><div><b>Feeling rhythm</b><small>Gloves + vest · Spider-Man</small></div></div>
+        <div class="s-btn">Choose my power</div>
+      </div><figcaption><b>Choose a power</b>Pick by how you like to sense things, not by which device you want.</figcaption></figure>
+
+      <figure class="ph rv"><div class="scr">
+        <div class="st"><span>9:41</span><span>●●●</span></div>
+        <p class="s-k">Step 2 of 3 · Tune</p>
+        <p class="s-h">Make it comfortable</p>
+        <div class="sl"><span>Sound</span><div class="tr"><i style="width:55%"></i></div></div>
+        <div class="sl"><span>Light</span><div class="tr"><i style="width:35%"></i></div></div>
+        <div class="sl"><span>Vibration</span><div class="tr"><i style="width:70%"></i></div></div>
+        <div class="tg"><span>Calm mode<small>Subtle cues, no flashing</small></span><b class="on"></b></div>
+        <div class="tg"><span>Backup sense<small>Symbols also play as pulses</small></span><b class="on"></b></div>
+        <div class="s-btn ghost">Test a Heartbeat ♥</div>
+      </div><figcaption><b>Tune your senses</b>Set your own levels. Calm mode came straight from participants' "Calm Tech" idea.</figcaption></figure>
+
+      <figure class="ph rv"><div class="scr">
+        <div class="st"><span>9:41</span><span>●●●</span></div>
+        <p class="s-k">Step 3 of 3 · Team up</p>
+        <p class="s-h">Hold hands to sync</p>
+        <div class="sync"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core">4/4</div></div>
+        <div class="team"><span style="--c:var(--teal)">R</span><span style="--c:var(--violet)">A</span><span style="--c:var(--magenta)">J</span><span style="--c:#e3f27a">M</span></div>
+        <p class="s-note">Powers only turn on when your team is in the room together.</p>
+      </div><figcaption><b>Pair in person</b>The kit links up only when teammates are physically together. It never connects remotely.</figcaption></figure>
+
+      <figure class="ph rv"><div class="scr dark2">
+        <div class="st"><span>9:41</span><span>●●●</span></div>
+        <p class="s-k" style="color:var(--teal)">In the room · 18:42 left</p>
+        <p class="s-h">Puzzle 1 of 4</p>
+        <div class="mates">
+          <div><i style="--c:var(--teal)"></i>You · Glasses<em>active</em></div>
+          <div><i style="--c:var(--violet)"></i>Ana · Headphones<em>active</em></div>
+          <div><i style="--c:var(--magenta)"></i>Jay · Gloves<em>active</em></div>
+          <div><i style="--c:#e3f27a"></i>Mo · Vest<em>active</em></div>
+        </div>
+        <div class="two"><div class="s-btn ghost">Ask for hint</div><div class="s-btn pause">Pause ‖</div></div>
+        <p class="s-note">Overwhelmed? Pause stops every device right away.</p>
+      </div><figcaption><b>Stay heads-up</b>Minimal on purpose: team status, hints, and a pause button that stops all cues.</figcaption></figure>
+
+      <figure class="ph rv"><div class="scr">
+        <div class="st"><span>9:41</span><span>●●●</span></div>
+        <p class="s-k">Escaped · 41:18</p>
+        <p class="s-h">Your team's highlights</p>
+        <div class="hl"><b style="--c:var(--teal)">You</b><span>Spotted the hidden maze in 12 seconds</span></div>
+        <div class="hl"><b style="--c:var(--violet)">Ana</b><span>Called out the tone sequence that opened the vault</span></div>
+        <div class="hl"><b style="--c:var(--magenta)">Jay</b><span>Guided the ball blind, on Ana's directions</span></div>
+        <div class="s-btn">Save recap</div>
+        <p class="s-note">Play data is deleted after 24 hours unless you save it.</p>
+      </div><figcaption><b>Celebrate everyone</b>The recap highlights every player, because every power was needed to escape.</figcaption></figure>
+    </div>
+
+    <!-- modes -->
+    <h3 class="sub-h rv">One kit, many shared experiences</h3>
+    <div class="modes rv">
+      <table>
+        <tr><th></th><th>Escape room</th><th>Concert</th><th>Movie night</th><th>Theme park</th></tr>
+        <tr><td>Glasses</td><td>Hidden symbols</td><td>Live captions</td><td>Subtitles in any language</td><td>Wait-time and route cues</td></tr>
+        <tr><td>Headphones</td><td>Tone sequences</td><td>Personal mix</td><td>Audio description</td><td>Spatial story audio</td></tr>
+        <tr><td>Gloves</td><td>Move objects</td><td>Instrument per finger</td><td>Feel on-screen impacts</td><td>Interactive queue games</td></tr>
+        <tr><td>Vest</td><td>Rhythm clues</td><td>Bass and drums</td><td>Rumble and score</td><td>Ride motion sync</td></tr>
+        <tr class="tog"><td>Together rule</td><td>All 4 powers to escape</td><td>Crowd moments sync when friends are close</td><td>Shared cues for people watching together</td><td>Group challenges unlock in line</td></tr>
+      </table>
+    </div>
+
+    <!-- workshop to product -->
+    <h3 class="sub-h rv">How the workshop shaped the product</h3>
+    <div class="shaped">
+      <div class="sh rv"><p class="q">"Overstimulating to some with sensory issues"</p><p class="a">Intensity sliders, Calm mode, and a pause button that stops every device</p></div>
+      <div class="sh rv"><p class="q">"Data gathering out the wazoo"</p><p class="a">Processing stays on the device, and play data is deleted after 24 hours unless you save it</p></div>
+      <div class="sh rv"><p class="q">Worry that devices could be hacked and used to cause harm</p><p class="a">Pairing only works in person, inside the room, with no remote control</p></div>
+      <div class="sh rv"><p class="q">"Calm Tech": subtle wearables that heighten the moment</p><p class="a">Calm mode is the default for first-time players</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">07 · Reflection</div>
+    <h2 class="rv">What co-design taught me.</h2>
+    <div class="refl">
+      <div class="rf rv"><div class="n grad">01</div><h3>Time to talk is the output</h3><p>When we gave participants longer to discuss, the ideas got stronger and people engaged with each other more deeply. The schedule is a design decision.</p></div>
+      <div class="rf rv"><div class="n grad">02</div><h3>Facilitators shape answers</h3><p>Showing our "right answer" made people pull back. Staying neutral got us more honest input, including a version of our own idea.</p></div>
+      <div class="rf rv"><div class="n grad">03</div><h3>Co-design shapes the product</h3><p>Participants' thorns became Tandem's features: Calm mode, the pause button and in-person-only pairing. Listening first made the product safer.</p></div>
+    </div>
+    <div class="next rv">
+      <div class="eyebrow" style="margin-bottom:12px">Where it goes next</div>
+      <p>Next, I'd prototype the haptic language with real vibration motors and test it with d/Deaf and sound-sensitive players. Can people learn the five patterns in under a minute? Does Calm mode still feel exciting? Those answers would decide what Tandem becomes.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Let's design futures people want to <span class="grad">show up for.</span></p>
+    <div class="links">
+      <a href="mailto:rachelmchen16@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/rachelchen1016" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rachhel" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://rachelmchen.com/" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+    <div class="credits">
+      <span>Team project with Annabelle &amp; Alfonzo · Duke DTI · DESIGNTK 540 · Fall 2026</span>
+      <span>Scenario imagery from our team poster. Participants shown with permission.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
